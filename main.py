@@ -1,5 +1,6 @@
 import sys
 import pandas as pd
+from automation.data_loader import load_dataset
 from PyQt5.QtWidgets import (
     QApplication,
     QWidget,
@@ -32,22 +33,18 @@ class MainWindow(QWidget):
         self.setLayout(layout)
 
     def load_data(self):
-        df = pd.read_csv("data/ip_test_data.csv")
-
-        total = len(df)
-        passed = len(df[df["Status"] == "Pass"])
-        failed = len(df[df["Status"] == "Fail"])
-        failure_rate = round((failed / total) * 100, 2)
+        result = load_dataset("data/ip_test_data.csv")
 
         summary = (
             f"Dataset Loaded Successfully!\n"
-            f"Total IPs Tested: {total}\n"
-            f"Passed: {passed}\n"
-            f"Failed: {failed}\n"
-            f"Failure Rate: {failure_rate}%"
-        )
+            f"Total IPs Tested: {result['total']}\n"
+            f"Passed: {result['passed']}\n"
+            f"Failed: {result['failed']}\n"
+            f"Failure Rate: {result['failure_rate']}%"
+    )
 
         self.status_label.setText(summary)
+    
 app = QApplication(sys.argv)
 window = MainWindow()
 window.show()
